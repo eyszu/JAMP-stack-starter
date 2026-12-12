@@ -62,6 +62,19 @@ Deleting a blog does not delete its image file.
 - Run `bun run migrate` before starting. The server does not migrate by itself.
 - Rate limits (register, login, verify, posting) are counted per process, so with several workers
   the effective limit is multiplied.
+  
+| Route | Limit | Line |
+|---|---|---|
+| `POST /api/register` | 10 per hour | 35 |
+| `POST /api/verify` | 20 per 10 minutes | 63 |
+| `POST /api/resend-verification` | 3 per hour | 68 |
+| `POST /api/login` | 10 per 15 minutes | 78 |
+| `POST /api/blogs` | 20 per hour | 116 |
+
+To change a limit, edit the numbers on that line: the name, the maximum requests, then the window in milliseconds. Going over returns a `429` with a `Retry-After` header.
+
+Limits are counted per client IP. Behind nginx, set `TRUST_PROXY=loopback`, otherwise every visitor shares one limit. Reading blogs (`GET /api/blogs`) has no limit. To add one, put `limit('blogs-read', 120, 60_000)` before its handler.
+
 - Registering an existing email returns 409, which reveals that the address has an account.
 - Blog text is shown with `textContent`, so HTML in posts is never executed.
 
