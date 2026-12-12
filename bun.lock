@@ -1,0 +1,18 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "mortred-starter",
+      "dependencies": {
+        "mortred": "^1.0.0",
+        "nodemailer": "^10.6.6",
+      },
+    },
+  },
+  "packages": {
+    "mortred": ["mortred@1.0.0", "", {}, "sha512-VrO/fighZ9ZtJMa4bLxs5ClILDGNPS7qJXyVmj5DVxUZodhgp9BwG//4oZpU17LSTdMtxnHv0povcyW0SYIEKA=="],
+
+    "nodemailer": ["nodemailer@10.6.6", "", {}, "sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA=="],
+  }
+}
