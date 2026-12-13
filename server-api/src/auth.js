@@ -48,15 +48,36 @@ export function createAuth(sql) {
   }
 }
 
+const TRUSTED = new Set(
+  (process.env.TRUSTED_ORIGINS ?? 'http://localhost:5173').split(',')
+)
+
+export function cors(req, res, next) {
+  const origin = req.get('origin')
+  if (origin && TRUSTED.has(origin)) {
+    res.set({
+      'access-control-allow-origin': origin,
+      'access-control-allow-credentials': 'true',
+      'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
+      'access-control-allow-headers': 'content-type,authorization',
+      'access-control-max-age': '600',
+    })
+    res.vary('origin')
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204)
+  next()
+}
+
 /** Blocks cross-site form posts. Cookies are also SameSite=Lax. */
 export function sameOrigin(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next()
-  const site = req.get('sec-fetch-site')
   const origin = req.get('origin')
+  if (origin && TRUSTED.has(origin)) return next()   // explicit allowlist
+  const site = req.get('sec-fetch-site')
   let ok = site ? site === 'same-origin' || site === 'none' : true
   if (ok && origin) {
     try { ok = new URL(origin).host === req.host } catch { ok = false }
   }
-  if (!ok) throw new HttpError(403, 'Cross-site request blocked', { code: 'ERR_CROSS_ORIGIN', hint: 'Behind a proxy, pass Host through and set TRUST_PROXY.' })
+  if (!ok) throw new HttpError(403, 'Cross-site request blocked', { code: 'ERR_CROSS_ORIGIN' })
   return next()
 }

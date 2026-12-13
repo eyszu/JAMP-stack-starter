@@ -1,7 +1,10 @@
-# mortred-starter
+# JAMP Stack Starter
 
-REST API, migrations, accounts with email verification, and a blog with image uploads.
-Built on [Mortred](https://www.npmjs.com/package/mortred), PostgreSQL (Bun's built-in client) and nodemailer.
+A JAMP Stack Starter: JavaScript, [Abyssal](https://github.com/eyszu/abyssal), [Mortred](https://github.com/eyszu/mortred) and PostgreSQL
+
+
+### Feature
+REST API, migrations, accounts with email verification, and a blog with image uploads and nodemailer.
 
 ```sh
 bun install

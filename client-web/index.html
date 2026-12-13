@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mortred Starter</title>
+  <link rel="stylesheet" href="/src/assets/style.css">
+  <style>[a-cloak] { display: none }</style>
+</head>
+<body>
+  <div id="app" a-cloak>
+    <header>
+      <a class="brand" href="/blogs">Mortred Starter</a>
+      <nav id="nav">
+        <a href="/blogs">Blogs</a>
+        <a a-if="!user" href="/login">Sign in</a>
+        <a a-if="!user" href="/register">Register</a>
+        <button a-if="user" class="link" @click="logout()">Sign out</button>
+      </nav>
+    </header>
+    <main><router-view></router-view></main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

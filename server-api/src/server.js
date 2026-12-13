@@ -9,6 +9,6 @@ clusterize(async () => {
   await mkdir(config.uploadDir, { recursive: true })
   const { app } = await createApp(config)
   app.listen({ port: config.port, hostname: config.host }, (server) => {
-    console.log(`Mortred Starter is running and listening on ${config.host}:${server.port} (pid ${process.pid})`)
+    console.log(`JAMP Stack Starter is running and listening on ${config.host}:${server.port} (pid ${process.pid})`)
   })
 }, { workers: config.workers })
