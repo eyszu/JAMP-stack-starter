@@ -1,3 +1,5 @@
+# [Abyssal](https://github.com/eyszu/abyssal) web framework as frontend
+
 ### Installation
 
 ```bash
